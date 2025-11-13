@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{layout :: layout('Check-In Vehicle', ~{::section})}">
+<body>
+    <section>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div th:if="${parkingSlots.empty}" class="alert alert-warning">
+                            <strong>Sorry!</strong> No parking slots are available at this time.
+                        </div>
+                        <form th:unless="${parkingSlots.empty}" th:action="@{/check-in}" th:object="${vehicle}" method="post">
+                            <div class="mb-3">
+                                <label for="licensePlate" class="form-label">License Plate Number</label>
+                                <input type="text" class="form-control" id="licensePlate" th:field="*{licensePlate}" 
+                                       required placeholder="Enter license plate number">
+                            </div>
+                            <div class="mb-3">
+                                <label for="type" class="form-label">Vehicle Type</label>
+                                <select class="form-select" id="type" th:field="*{type}" required>
+                                    <option value="">Select vehicle type</option>
+                                    <option value="Sedan">Sedan</option>
+                                    <option value="SUV">SUV</option>
+                                    <option value="Truck">Truck</option>
+                                    <option value="Motorcycle">Motorcycle</option>
+                                    <option value="Electric">Electric</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="parkingSlotId" class="form-label">Select Parking Slot</label>
+                                <select class="form-select" id="parkingSlotId" name="parkingSlotId" required>
+                                    <option value="">Select a parking slot</option>
+                                    <option th:each="slot : ${parkingSlots}" 
+                                            th:value="${slot.id}" 
+                                            th:text="${'Slot #' + slot.id + ' (' + slot.type + ')'}">
+                                        Slot #1 (Standard)
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success">Check-In Vehicle</button>
+                                <a href="/" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

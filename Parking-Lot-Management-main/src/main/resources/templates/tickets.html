@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{layout :: layout('Parking Tickets', ~{::section})}">
+<body>
+    <section>
+        <div class="mb-3">
+            <a href="/check-in" class="btn btn-success">Check-In New Vehicle</a>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Vehicle</th>
+                        <th>Parking Slot</th>
+                        <th>Check-In Time</th>
+                        <th>Check-Out Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${tickets.empty}">
+                        <td colspan="7" class="text-center">No Tickets Available</td>
+                    </tr>
+                    <tr th:each="ticket : ${tickets}">
+                        <td th:text="${ticket.id}">1</td>
+                        <td>
+                            <span th:text="${ticket.vehicle.licensePlate}">ABC123</span>
+                            <span class="badge bg-secondary" th:text="${ticket.vehicle.type}">Sedan</span>
+                        </td>
+                        <td>
+                            <span th:text="${'Slot #' + ticket.parkingSlot.id}">Slot #1</span>
+                            <span class="badge bg-info" th:text="${ticket.parkingSlot.type}">Standard</span>
+                        </td>
+                        <td th:text="${#temporals.format(ticket.checkInTime, 'dd-MM-yyyy HH:mm')}">01-01-2023 10:00</td>
+                        <td th:text="${ticket.checkOutTime != null ? #temporals.format(ticket.checkOutTime, 'dd-MM-yyyy HH:mm') : '-'}">-</td>
+                        <td>
+                            <span th:if="${ticket.checkOutTime == null}" class="badge bg-primary">Active</span>
+                            <span th:unless="${ticket.checkOutTime == null}" class="badge bg-success">Completed</span>
+                        </td>
+                        <td>
+                            <a th:if="${ticket.checkOutTime == null}" 
+                               th:href="@{'/check-out/' + ${ticket.id}}" 
+                               class="btn btn-sm btn-warning"
+                               onclick="return confirm('Are you sure you want to check out this vehicle?')">
+                                Check-Out
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

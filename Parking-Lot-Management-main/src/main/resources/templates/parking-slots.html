@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{layout :: layout('Parking Slots', ~{::section})}">
+<body>
+    <section>
+        <div class="mb-3">
+            <a href="/add-parking-slot" class="btn btn-primary">Add New Parking Slot</a>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${parkingSlots.empty}">
+                        <td colspan="4" class="text-center">No Parking Slots Available</td>
+                    </tr>
+                    <tr th:each="slot : ${parkingSlots}">
+                        <td th:text="${slot.id}">1</td>
+                        <td th:text="${slot.type}">Standard</td>
+                        <td>
+                            <span th:if="${slot.occupied}" class="badge bg-danger">Occupied</span>
+                            <span th:unless="${slot.occupied}" class="badge bg-success">Available</span>
+                        </td>
+                        <td>
+                            <form th:if="${!slot.occupied}" th:action="@{'/parking-slots/' + ${slot.id}}" method="post" style="display: inline;">
+                                <input type="hidden" name="_method" value="DELETE" />
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this slot?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

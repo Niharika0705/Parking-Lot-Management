@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{layout :: layout('Welcome to Parking Lot Management System', ~{::section})}">
+<body>
+    <section>
+        <div class="jumbotron">
+            <p class="lead">A simple and efficient way to manage your parking lot operations.</p>
+            <hr class="my-4">
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Parking Slots</h5>
+                            <p class="card-text">View and manage all parking slots in your facility.</p>
+                            <a href="/parking-slots" class="btn btn-primary">View Slots</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Check-In Vehicle</h5>
+                            <p class="card-text">Process a new vehicle entering the parking lot.</p>
+                            <a href="/check-in" class="btn btn-success">Check-In</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Tickets</h5>
+                            <p class="card-text">View and manage all parking tickets.</p>
+                            <a href="/tickets" class="btn btn-info">View Tickets</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
